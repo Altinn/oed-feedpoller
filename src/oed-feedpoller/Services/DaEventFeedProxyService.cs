@@ -1,5 +1,4 @@
 ﻿using System.Net;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using Digdir.Oed.FeedPoller.Interfaces;
 using Digdir.Oed.FeedPoller.Settings;
@@ -61,15 +60,14 @@ public class DaEventFeedProxyService : IDaEventFeedProxyService
             var outgoingRequest = new HttpRequestMessage(HttpMethod.Get, url);
             outgoingRequest.Headers.Add("Accept", "application/json");
 
-            if (_logger.IsEnabled(LogLevel.Information))
+            var hasAuthorization = incomingRequest.Headers.TryGetValues("Authorization", out var authHeaderValues);
+            if (hasAuthorization)
             {
-                _logger.LogInformation("Proxying request to {Url} with {Headers}", url, JsonSerializer.Serialize(incomingRequest.Headers));
+                outgoingRequest.Headers.Add("Authorization", authHeaderValues!.ToArray());
             }
 
-            if (incomingRequest.Headers.TryGetValues("Authorization", out var authHeaderValues))
-            {
-                outgoingRequest.Headers.Add("Authorization", authHeaderValues.ToArray());
-            }
+            // Never log header values: Authorization carries DA bearer tokens and x-functions-key the function key.
+            _logger.LogInformation("Proxying request to {Url} (Authorization header present: {HasAuthorization})", url, hasAuthorization);
 
             HttpResponseMessage httpResponseMessage;
 
@@ -83,11 +81,6 @@ public class DaEventFeedProxyService : IDaEventFeedProxyService
             }
 
             var incomingResponse = httpResponseMessage;
-            if (_logger.IsEnabled(LogLevel.Information))
-            {
-                _logger.LogInformation("Proxying request to {Url} with {BearerToken}", url, outgoingRequest.Headers!.Authorization);
-                _logger.LogInformation("Proxying response to {Url} with {BearerToken}", url, incomingResponse.RequestMessage!.Headers!.Authorization);
-            }
             var outgoingResponse = incomingRequest.CreateResponse(incomingResponse.StatusCode);
             outgoingResponse.Headers.Add("Content-Type", "application/json");
 
