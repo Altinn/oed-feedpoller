@@ -21,7 +21,7 @@ var host = new HostBuilder()
 
         if (hostContext.HostingEnvironment.IsDevelopment())
         {
-            config.AddUserSecrets<DaProxy>(false);
+            config.AddUserSecrets<DaEventFeedProxyService>(false);
         }
     })
     // Workaround for https://github.com/Azure/azure-functions-dotnet-worker/issues/1090
