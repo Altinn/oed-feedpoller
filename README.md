@@ -1,2 +1,2 @@
 # oed-feedpoller
-Function app polling DA feed and initiating processing in oed-events. Also includes a proxy service for local testing.
+Function app hosting `DaProxy`, which forwards requests to the DA (domstol) feed with a Maskinporten token. oed-events polls the DA and Freg feeds itself; the timer functions that used to trigger it were removed in Altinn/oed#1874.

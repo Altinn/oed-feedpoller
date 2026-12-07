@@ -21,7 +21,7 @@ var host = new HostBuilder()
 
         if (hostContext.HostingEnvironment.IsDevelopment())
         {
-            config.AddUserSecrets<FeedPoller>(false);
+            config.AddUserSecrets<DaProxy>(false);
         }
     })
     // Workaround for https://github.com/Azure/azure-functions-dotnet-worker/issues/1090
@@ -52,13 +52,6 @@ var host = new HostBuilder()
                 clientDefinition.ClientSettings.Scope = ScopesByPrefix("domstol", clientDefinition.ClientSettings.Scope);
                 clientDefinition.ClientSettings.OverwriteAuthorizationHeader = false;
                 clientDefinition.ClientSettings.Resource = Environment.GetEnvironmentVariable("MaskinportenSettings:DaResource");
-            });
-
-        services.AddMaskinportenHttpClient<SettingsJwkClientDefinition>(ClientConstants.EventsHttpClient, mpSettings,
-            clientDefinition =>
-            {
-                clientDefinition.ClientSettings.Scope = "altinn:dd:internalevents";
-                clientDefinition.ClientSettings.Resource = Environment.GetEnvironmentVariable("MaskinportenSettings:OedEventsResource");
             });
 
         services.AddSingleton<IDaEventFeedProxyService, DaEventFeedProxyService>();
