@@ -10,7 +10,7 @@ using Digdir.Oed.FeedPoller;
 using Digdir.Oed.FeedPoller.Interfaces;
 using Digdir.Oed.FeedPoller.Services;
 using Digdir.Oed.FeedPoller.Settings;
-using DigdirDigdir.Oed.FeedPoller.Constants;
+using Digdir.Oed.FeedPoller.Constants;
 
 var host = new HostBuilder()
     .ConfigureAppConfiguration((hostContext, config) =>

@@ -1,10 +1,10 @@
 ﻿{
   "Logging": {
     "LogLevel": {
-      "Default": "Debug",
-      "Function": "Debug",
-      "Host.Aggregator": "Debug",
-      "Host.Results": "Debug"
+      "Default": "Information",
+      "Function": "Information",
+      "Host.Aggregator": "Information",
+      "Host.Results": "Information"
     },
     "ApplicationInsights": {
       "SamplingSettings": {
