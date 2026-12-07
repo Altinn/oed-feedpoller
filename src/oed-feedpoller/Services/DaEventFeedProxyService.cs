@@ -5,7 +5,7 @@ using Digdir.Oed.FeedPoller.Settings;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using DigdirDigdir.Oed.FeedPoller.Constants;
+using Digdir.Oed.FeedPoller.Constants;
 
 namespace Digdir.Oed.FeedPoller.Services;
 public class DaEventFeedProxyService : IDaEventFeedProxyService
@@ -57,7 +57,7 @@ public class DaEventFeedProxyService : IDaEventFeedProxyService
             }
             url += query;
 
-            var outgoingRequest = new HttpRequestMessage(HttpMethod.Get, url);
+            using var outgoingRequest = new HttpRequestMessage(HttpMethod.Get, url);
             outgoingRequest.Headers.Add("Accept", "application/json");
 
             var hasAuthorization = incomingRequest.Headers.TryGetValues("Authorization", out var authHeaderValues);
@@ -69,29 +69,24 @@ public class DaEventFeedProxyService : IDaEventFeedProxyService
             // Never log header values: Authorization carries DA bearer tokens and x-functions-key the function key.
             _logger.LogInformation("Proxying request to {Url} (Authorization header present: {HasAuthorization})", url, hasAuthorization);
 
-            HttpResponseMessage httpResponseMessage;
-
-
-            httpResponseMessage = await client.SendAsync(outgoingRequest);
+            using var httpResponseMessage = await client.SendAsync(outgoingRequest);
 
             if (!httpResponseMessage.IsSuccessStatusCode)
             {
-                _logger.LogError(LogEventCodes.ProxyCallFailed, "Failed to proxy request - POST {Url}, status code: {StatusCode}.",
+                _logger.LogError(LogEventCodes.ProxyCallFailed, "Failed to proxy request - GET {Url}, status code: {StatusCode}.",
                     url, httpResponseMessage.StatusCode);
             }
 
-            var incomingResponse = httpResponseMessage;
-            var outgoingResponse = incomingRequest.CreateResponse(incomingResponse.StatusCode);
+            var outgoingResponse = incomingRequest.CreateResponse(httpResponseMessage.StatusCode);
             outgoingResponse.Headers.Add("Content-Type", "application/json");
 
-            await (await incomingResponse.Content.ReadAsStreamAsync()).CopyToAsync(outgoingResponse.Body);
+            await (await httpResponseMessage.Content.ReadAsStreamAsync()).CopyToAsync(outgoingResponse.Body);
 
             return outgoingResponse;
         }
         catch (Exception ex)
         {
             _logger.LogError(LogEventCodes.ProxyingCallFailed, ex, "Error proxying request");
-            Console.WriteLine(ex);
             return incomingRequest.CreateResponse(HttpStatusCode.InternalServerError);
         }
     }
