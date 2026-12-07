@@ -1,5 +1,4 @@
-// This proxy will not work locally, and its catchall route will interfere with the "test" http endpoint for triggering a event list poll
-#if !DEBUG
+// This proxy will not work locally: it needs a DA token and its catchall route answers every path
 
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
@@ -22,4 +21,3 @@ public class DaProxy
         return await _daEventFeedProxyService.ProxyRequest(req);
     }
 }
-#endif

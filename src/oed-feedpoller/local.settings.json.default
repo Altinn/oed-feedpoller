@@ -5,12 +5,8 @@
     "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
 
     "OedSettings:DaProxyHostEndpointMatch": "domstol.no$|brreg.no$",
-    "OedSettings:OedEventsBaseUrl": "https://digdir.apps.tt02.altinn.no/digdir/oed-events/da-events/api/v1/",
-    "OedSettings:OedEventsFregBaseUrl": "https://digdir.apps.tt02.altinn.no/digdir/oed-events/freg-events/api/v1/",
 
-    "MaskinportenSettings:Scope": "domstol:forvaltningssaker:doedsfall.read altinn:serviceowner/events altinn:dd:internalevents",
-    "MaskinportenSettings:DaResource": "https://oppgjoer-etter-doedsfall.apps.ocp.test.domstol.no/api",
-    "MaskinportenSettings:OedEventsResource": "https://digdir.apps.altinn.no/digdir/oed-events/da-events/api/v1",
-    "MaskinportenSettings:OedEventsFregResource": "https://digdir.apps.altinn.no/digdir/oed-events/freg-events/api/v1"
+    "MaskinportenSettings:Scope": "domstol:forvaltningssaker:doedsfall.read altinn:serviceowner/events",
+    "MaskinportenSettings:DaResource": "https://oppgjoer-etter-doedsfall.apps.ocp.test.domstol.no/api"
   }
 }
