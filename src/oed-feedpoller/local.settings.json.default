@@ -4,7 +4,7 @@
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
 
-    "OedSettings:DaProxyHostEndpointMatch": "domstol.no$|brreg.no$",
+    "OedSettings:DaProxyHostEndpointMatch": "^(api\\.domstol\\.no|hendelsesliste\\.test\\.domstol\\.no)$",
 
     "MaskinportenSettings:Scope": "domstol:forvaltningssaker:doedsfall.read altinn:serviceowner/events",
     "MaskinportenSettings:DaResource": "https://oppgjoer-etter-doedsfall.apps.ocp.test.domstol.no/api"

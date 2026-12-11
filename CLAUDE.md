@@ -6,7 +6,7 @@ Guidance for Claude Code (claude.ai/code) in this repository.
 
 An Azure Functions app (.NET isolated worker, `src/oed-feedpoller`) whose only function is `DaProxy`. Despite the name, it no longer polls anything: oed-events polls the DA and Freg feeds itself, and the `FeedPoller`/`FregFeedPoller` timers were removed in Altinn/oed#1874.
 
-`DaProxy` is an HTTP-triggered catch-all GET route (`{*any}`, function-level auth). The first path segment is the target host. It must match `OedSettings:DaProxyHostEndpointMatch` (`domstol.no$|brreg.no$`). The request is forwarded over `https` without the `code` query parameter, using the `DaHttpClient` Maskinporten client:
+`DaProxy` is an HTTP-triggered catch-all GET route (`{*any}`, function-level auth). The first path segment is the target host. It must match `OedSettings:DaProxyHostEndpointMatch`, which allows only the two DA feed hosts, anchored at both ends with escaped dots (`^(api\.domstol\.no|hendelsesliste\.test\.domstol\.no)$`, set in dd-infrastructure); an unanchored or unescaped pattern lets look-alike hosts through. The request is forwarded over `https` without the `code` query parameter, using the `DaHttpClient` Maskinporten client:
 - the scopes are the `domstol:` ones from `MaskinportenSettings:Scope`;
 - the audience is `MaskinportenSettings:DaResource`;
 - an incoming `Authorization` header is passed on as is, and the Maskinporten token is used only when the request has none.
