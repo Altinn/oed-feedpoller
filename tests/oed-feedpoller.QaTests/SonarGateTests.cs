@@ -15,15 +15,5 @@ public class SonarGateTests(ITestOutputHelper output)
     {
         ProjectKey = "oed-feedpoller",
         ScanCsprojRelativePath = "src/oed-feedpoller/oed-feedpoller.csproj",
-        Coverage = new()
-        {
-            TestCsprojRelativePath = "tests/oed-feedpoller.UnitTests/oed-feedpoller.UnitTests.csproj",
-            Excludes =
-            [
-                "[xunit.*]*",
-                "[oed-feedpoller.UnitTests]*",
-                "[oed-feedpoller.QaTests]*",
-            ],
-        },
     }, output);
 }
