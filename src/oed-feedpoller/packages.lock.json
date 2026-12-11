@@ -75,6 +75,12 @@
         "resolved": "1.4.0",
         "contentHash": "HDUsB9QPTDv12i6yUkGl/8rKVcRE+O2y5+Vuk5GnKbqmi6sNS4QGsBFEVB/advjktJmuynllB4aS0HKhAOgifw=="
       },
+      "Microsoft.Bcl.Cryptography": {
+        "type": "Direct",
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "FC0dFwWQH1P+oaCaHLT0pBYqzkHxEK0O7Ad1faVKx480/BFVw1t3a7q5pmWPVH/DqOsV8F+G+/BViy4oisbTAg=="
+      },
       "Microsoft.Extensions.Configuration.UserSecrets": {
         "type": "Direct",
         "requested": "[11.0.0, )",
@@ -219,11 +225,6 @@
         "type": "Transitive",
         "resolved": "10.0.0",
         "contentHash": "vFuwSLj9QJBbNR0NeNO4YVASUbokxs+i/xbuu8B+Fs4FAZg5QaFa6eGrMaRqTzzNI5tAb97T7BhSxtLckFyiRA=="
-      },
-      "Microsoft.Bcl.Cryptography": {
-        "type": "Transitive",
-        "resolved": "10.0.2",
-        "contentHash": "LG9Yll3B5aNpxv0+D47g6LiOiKBIlodhcHdQwcYzo8VeexFLGqx5ymetmA2aBRyo9cCcWsQWrFsdbsr8LvmWDw=="
       },
       "Microsoft.Extensions.Caching.Memory": {
         "type": "Transitive",
